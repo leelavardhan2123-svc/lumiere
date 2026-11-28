@@ -63,9 +63,9 @@ export const PHOTO_CATEGORY_META: Record<
   featured: { label: 'Featured', folder: 'featured', blurb: 'Cinematic frames' },
 };
 
-/** Absolute public path for a photograph */
+/** Base-aware public path for a photograph (works at domain root AND subpaths like GitHub Pages) */
 export const photoSrc = (photo: LikkithaPhoto): string =>
-  `/images/likkitha/${PHOTO_CATEGORY_META[photo.category].folder}/${photo.filename}`;
+  `${import.meta.env.BASE_URL}images/likkitha/${PHOTO_CATEGORY_META[photo.category].folder}/${photo.filename}`;
 
 /** All photographs, ordered */
 export const likkithaPhotos: LikkithaPhoto[] = [
